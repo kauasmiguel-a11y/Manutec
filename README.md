@@ -153,19 +153,6 @@ A coleção do Postman está na pasta docs/, com as 5 requisições, cada uma co
 }
 ```
 
----
-
-## Roadmap
-
-**Ordem de desenvolvimento**
-
-- [ ] Criar a pasta e os arquivos
-- [ ] Montar a interface e as três abas
-- [ ] Estilizar formulários, botões e tabelas
-- [ ] Programar cadastro, edição, exclusão e resumo
-- [ ] Conectar a MockAPI para persistir os dados
-- [ ] Testar tudo e publicar o código no GitHub
-
 **Fora da primeira versão**
 
 - Login
