@@ -44,8 +44,8 @@ O sistema é estruturado em **3 módulos (abas)**:
 | Módulo (Aba) | Especificação Funcional |
 | :--- | :--- |
 
-| **Dashboard** | Consolida indicadores operacionais, exibindo o total de máquinas cadastradas, o total de horas de máquinas paradas (`horasParadas`) e o custo acumulado das manutenções por setor. |
-| **Máquinas** | Gerencia o cadastro de ativos industriais de embalagem (`nome`, `codigo` e `setor`), permitindo operações completas de listagem, edição e exclusão via API. |
+| **Dashboard** | Consolida indicadores operacionais, exibindo o total de máquinas cadastradas, o total de horas de máquinas paradas (`horasParadas`) e o custo acumulado das manutenções por setor. | <br>
+| **Máquinas** | Gerencia o cadastro de ativos industriais de embalagem (`nome`, `codigo` e `setor`), permitindo operações completas de listagem, edição e exclusão via API. | <br>
 | **Manutenções** | Controla ordens de serviço registrando a `maquina`, o `setor`, o `tipo` de intervenção (Preventiva, Corretiva ou Preditiva), as `horasParadas`, o `custo` (R$) e o `status` de execução, Inclui filtro por setor e cálculo de indicadores a partir dos registros de manutenção. |
 
 ---
