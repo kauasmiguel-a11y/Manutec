@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Máquinas | Manutec</title>
+    <link rel="stylesheet" href="maquinas.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <!-- Menu lateral -->
+        <aside class="sidebar">
+
+            <header class="logo">
+                <div class="logo-simbolo">⚙</div>
+
+                <div class="logo-texto">
+                    <h2>Manutec</h2>
+                    <p>CONTROLE DE MANUTENÇÕES</p>
+                </div>
+            </header>
+
+            <section class="resumo-sistema">
+                <h3>Controle de manutenção</h3>
+                <p>Máquinas de embalagem</p>
+            </section>
+
+            <nav class="menu" aria-label="Menu principal">
+                <h3>ESPAÇO DE TRABALHO</h3>
+
+                <a href="dashboard.html">▦ Dashboard</a>
+
+                <a href="index.html" class="ativo" aria-current="page">
+                    ▤ Máquinas
+                </a>
+
+                <a href="manutencoes.html">🔧 Manutenções</a>
+            </nav>
+
+            <section class="mensagem-sidebar">
+                <span>🔧</span>
+
+                <h3>Menos paradas.<br>Mais produção.</h3>
+
+                <p>
+                    O cuidado com cada máquina
+                    começa aqui.
+                </p>
+
+                <a href="index.html">Ver equipamentos ↗</a>
+            </section>
+
+        </aside>
+
+        <div class="conteudo">
+
+            <header class="topo">
+
+                <div class="caminho">
+                    <span>Espaço de trabalho</span>
+                    <span aria-hidden="true">›</span>
+                    <strong>Máquinas</strong>
+                </div>
+
+                <div class="status-api">
+                    <span class="status-ponto"></span>
+                    <span>MockAPI</span>
+                </div>
+
+            </header>
+
+            <main class="principal">
+
+                <section class="introducao">
+
+                    <div>
+                        <p class="subtitulo">
+                            CONTROLE DE MÁQUINAS DE EMBALAGEM
+                        </p>
+
+                        <h1>Máquinas</h1>
+
+                        <p class="descricao">
+                            Cadastre e gerencie os ativos industriais de embalagem.
+                        </p>
+                    </div>
+
+                    <div class="acoes">
+                        <button type="button" class="botao botao-claro" id="btn-nova-maquina">
+                            + Nova máquina
+                        </button>
+
+                        <button type="button" class="botao botao-principal" id="btn-nova-manutencao">
+                            + Nova manutenção
+                        </button>
+                    </div>
+
+                </section>
+
+                <!-- Painel das máquinas -->
+                <section class="painel">
+
+                    <header class="painel-cabecalho">
+
+                        <div>
+                            <h2>Máquinas cadastradas</h2>
+
+                            <p>
+                                Ativos industriais de embalagem: nome, código e setor.
+                            </p>
+                        </div>
+
+                        <button type="button" class="botao botao-principal" id="btn-cadastrar-maquina">
+                            + Nova máquina
+                        </button>
+
+                    </header>
+
+                    <!-- Filtros e pesquisa -->
+                    <div class="ferramentas">
+
+                        <nav class="filtros" aria-label="Filtrar máquinas por setor">
+                            <a href="#" class="filtro ativo" data-setor="Todos">
+                                Todos
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Envase">
+                                Envase
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Empacotamento">
+                                Empacotamento
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Selagem">
+                                Selagem
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Rotulagem">
+                                Rotulagem
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Encaixotamento">
+                                Encaixotamento
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Expedição">
+                                Expedição
+                            </a>
+                        </nav>
+
+                        <form class="busca" role="search" id="form-busca">
+
+                            <label for="buscar-maquina" class="texto-escondido">
+                                Buscar máquina
+                            </label>
+
+                            <input type="search" id="buscar-maquina" name="busca" placeholder="Buscar máquina...">
+
+                        </form>
+
+                    </div>
+
+                    <!-- Tabela das máquinas -->
+                    <div class="tabela-container">
+
+                        <table>
+
+                            <thead>
+                                <tr>
+                                    <th scope="col">Máquina</th>
+                                    <th scope="col">Código</th>
+                                    <th scope="col">Setor</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-maquinas">
+
+                            </tbody>
+
+                        </table>
+
+                        <!-- Mensagem para lista vazia -->
+                        <div class="estado-vazio" id="estado-vazio">
+
+                            <div class="icone-vazio" aria-hidden="true">
+                                ◇
+                            </div>
+
+                            <h3>Nenhuma máquina cadastrada</h3>
+
+                            <p>
+                                Cadastre o primeiro ativo industrial de embalagem.
+                            </p>
+
+                            <button type="button" class="botao botao-principal" id="btn-cadastrar-vazio">
+                                + Cadastrar máquina
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Rodapé do painel -->
+                    <footer class="painel-rodape">
+
+                        <span id="total-maquinas">
+                            0 máquinas encontradas
+                        </span>
+
+                        <span class="texto-rodape">
+                            Manutec · Controle de ativos
+                        </span>
+
+                    </footer>
+
+                </section>
+
+                <footer class="rodape">
+
+                    <p>
+                        <strong>Manutec</strong>
+                        <span>Controle de manutenção</span>
+                    </p>
+
+                    <span>Dados gerenciados pela API MockAPI.</span>
+
+                    <span>© 2026 Manutec</span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="./maquinas.js" defer></script>
+
+</body>
+
+</html>
