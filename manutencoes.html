@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manutenções | Manutec</title>
+    <link rel="stylesheet" href="./manutencoes.css">
+</head>
+
+<body>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <header class="logo">
+                <div class="logo-simbolo" aria-hidden="true">⚙</div>
+
+                <div class="logo-texto">
+                    <h2>Manutec</h2>
+                    <p>CONTROLE DE MANUTENÇÕES</p>
+                </div>
+            </header>
+
+            <section class="resumo-sistema">
+                <h3>Controle de manutenção</h3>
+                <p>Máquinas de embalagem</p>
+            </section>
+
+            <nav class="menu" aria-label="Menu principal">
+                <h3>ESPAÇO DE TRABALHO</h3>
+
+                <a href="./index.html">▦ Dashboard</a>
+
+                <a href="./maquinas.html">▤ Máquinas</a>
+
+                <a href="./manutencoes.html" class="ativo" aria-current="page">
+                    🔧 Manutenções
+                </a>
+            </nav>
+
+            <section class="mensagem-sidebar">
+                <span aria-hidden="true">🔧</span>
+
+                <h3>Menos paradas.<br>Mais produção.</h3>
+
+                <p>
+                    O cuidado com cada máquina
+                    começa aqui.
+                </p>
+
+                <a href="./maquinas.html">Ver equipamentos ↗</a>
+            </section>
+
+        </aside>
+
+        <div class="conteudo">
+
+            <header class="topo">
+
+                <div class="caminho">
+                    <span>Espaço de trabalho</span>
+                    <span aria-hidden="true">›</span>
+                    <strong>Manutenções</strong>
+                </div>
+
+                <div class="status-api" role="status" aria-live="polite">
+                    <span class="status-ponto"></span>
+                    <span>Conectando à MockAPI...</span>
+                </div>
+
+            </header>
+
+            <main class="principal">
+
+                <section class="introducao">
+
+                    <div>
+                        <p class="subtitulo">
+                            ORDENS DE SERVIÇO E INTERVENÇÕES
+                        </p>
+
+                        <h1>Manutenções</h1>
+
+                        <p class="descricao">
+                            Registre e acompanhe as manutenções das máquinas de embalagem.
+                        </p>
+                    </div>
+
+                    <div class="acoes">
+                        <a href="./maquinas.html" class="botao botao-claro">
+                            + Nova máquina
+                        </a>
+
+                        <button type="button" class="botao botao-principal" id="btn-nova-manutencao">
+                            + Nova manutenção
+                        </button>
+                    </div>
+
+                </section>
+
+                <section class="indicadores" aria-label="Indicadores de manutenção">
+
+                    <article class="card-indicador">
+                        <span>Total de ordens</span>
+                        <strong id="ind-total-ordens">0</strong>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Horas paradas</span>
+                        <strong id="ind-horas-paradas">0 h</strong>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Custo total</span>
+                        <strong id="ind-custo-total">R$ 0,00</strong>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Em aberto</span>
+                        <strong id="ind-em-aberto">0</strong>
+                    </article>
+
+                </section>
+
+                <section class="painel">
+
+                    <header class="painel-cabecalho">
+
+                        <div>
+                            <h2>Ordens de manutenção</h2>
+
+                            <p>
+                                Consulte, filtre, edite e gerencie as intervenções registradas.
+                            </p>
+                        </div>
+
+                        <button type="button" class="botao botao-principal" id="btn-cadastrar-manutencao">
+                            + Registrar manutenção
+                        </button>
+
+                    </header>
+
+                    <div class="ferramentas">
+
+                        <nav class="filtros" aria-label="Filtrar manutenções por setor">
+
+                            <a href="#" class="filtro ativo" data-setor="Todos">
+                                Todos
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Envase">
+                                Envase
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Empacotamento">
+                                Empacotamento
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Selagem">
+                                Selagem
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Rotulagem">
+                                Rotulagem
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Encaixotamento">
+                                Encaixotamento
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Expedição">
+                                Expedição
+                            </a>
+
+                        </nav>
+
+                        <form class="busca" id="form-busca" role="search">
+
+                            <label for="buscar-manutencao" class="texto-escondido">
+                                Buscar manutenção
+                            </label>
+
+                            <input type="search" id="buscar-manutencao" name="busca"
+                                placeholder="Buscar por ID, máquina, setor, tipo ou status...">
+
+                            <button type="submit" class="botao botao-principal" id="btn-buscar-manutencao">
+                                Buscar
+                            </button>
+
+                            <button type="button" class="botao botao-claro" id="btn-limpar-busca" hidden>
+                                Limpar
+                            </button>
+
+                        </form>
+
+                        <div class="resultado-busca" id="resultado-busca" hidden></div>
+
+                    </div>
+
+                    <div class="tabela-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">ID</th>
+                                    <th scope="col">Máquina</th>
+                                    <th scope="col">Setor</th>
+                                    <th scope="col">Tipo</th>
+                                    <th scope="col">Horas paradas</th>
+                                    <th scope="col">Custo</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Ações</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="lista-manutencoes">
+                                <!-- O JavaScript preencherá esta tabela. -->
+                            </tbody>
+                        </table>
+
+                        <div class="estado-vazio" id="estado-vazio" hidden>
+
+                            <div class="icone-vazio" aria-hidden="true">◇</div>
+
+                            <h3>Nenhuma manutenção registrada</h3>
+
+                            <p>
+                                Cadastre a primeira ordem de manutenção das máquinas de embalagem.
+                            </p>
+
+                            <button type="button" class="botao botao-principal" id="btn-cadastrar-vazio">
+                                + Registrar manutenção
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                    <footer class="painel-rodape">
+
+                        <span id="total-manutencoes">
+                            Carregando manutenções...
+                        </span>
+
+                        <span class="texto-rodape">
+                            Manutec · Controle de intervenções
+                        </span>
+
+                    </footer>
+
+                </section>
+
+                <footer class="rodape">
+
+                    <p>
+                        <strong>Manutec</strong>
+                        <span>Controle de manutenção</span>
+                    </p>
+
+                    <span>Dados gerenciados pela API MockAPI.</span>
+
+                    <span>© 2026 Manutec</span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="./manutencoes.js" defer></script>
+
+</body>
+
+</html>
