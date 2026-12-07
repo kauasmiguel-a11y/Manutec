@@ -64,22 +64,20 @@ O sistema é estruturado em **3 módulos (abas)**:
 
 ## Estrutura do projeto
 
-```
+```text
 Manutec/
-
-index.html    # estrutura da página
-
-css/
-style.css     # aparência e responsividade
-
-js/
-script.js     # funcionalidades e interações
-
-docs/         # coleção do Postman (.json)
-
-README.md     # documentação do projeto
+├── index.html          # página inicial (Dashboard)
+├── dashboard.css       # estilos do dashboard
+├── dashboard.js        # lógica e requisições do dashboard
+├── maquinas.html       # página de gerenciamento de máquinas
+├── maquinas.css        # estilos da página de máquinas
+├── maquinas.js         # lógica e CRUD de máquinas via fetch
+├── manutencoes.html    # página de ordens de manutenção
+├── manutencoes.css     # estilos da página de manutenções
+├── manutencoes.js      # lógica e CRUD de manutenções via fetch
+├── docs/               # coleção do Postman (.json)
+└── README.md           # documentação do projeto
 ```
-
 ---
 
 ## Tema e campos
@@ -140,7 +138,16 @@ A coleção do Postman está na pasta docs/, com as 5 requisições, cada uma co
 | Atualizar | `PUT /manutencoes/:id` | Salva as alterações de uma manutenção (o MockAPI não aceita PATCH) |
 | Excluir | `DELETE /manutencoes/:id` | Remove uma manutenção |
 
-**Exemplo de corpo (POST e PUT):**
+**Exemplo de corpo (POST e PUT em /maquinas):**
+```json
+{
+  "nome": "Empacotadora 01",
+  "codigo": "EMP-001",
+  "setor": "Empacotamento"
+}
+```
+
+**Exemplo de corpo (POST e PUT em /manutencoes):**
 
 ```json
 {
