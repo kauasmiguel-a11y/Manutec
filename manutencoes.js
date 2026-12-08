@@ -80,6 +80,28 @@ function obterClasseStatus(status) {
 
 
 /* =========================
+   EXIBIR ERRO GERAL NA TELA
+========================= */
+
+function mostrarErroTela(mensagem) {
+    if (!resultadoBusca) return;
+
+    if (!mensagem) {
+        resultadoBusca.hidden = true;
+        resultadoBusca.innerHTML = "";
+        return;
+    }
+
+    resultadoBusca.hidden = false;
+    resultadoBusca.innerHTML = `
+        <div class="resultado-busca-dados">
+            <span style="color: var(--vermelho, #c0392b);"><strong>Erro:</strong> ${mensagem}</span>
+        </div>
+    `;
+}
+
+
+/* =========================
    CRIAR FORMULÁRIO MODAL
 ========================= */
 
@@ -272,7 +294,7 @@ const modal = criarFormulario();
    ABRIR FORMULÁRIO
 ========================= */
 
-function abrirFormulario(modo, manutencao = null) {
+async function abrirFormulario(modo, manutencao = null) {
     modoFormulario = modo;
     manutencaoSelecionada = manutencao;
 
@@ -283,6 +305,7 @@ function abrirFormulario(modo, manutencao = null) {
 
     formulario.reset();
     mostrarMensagem("");
+    mostrarErroTela("");
 
     const modoCompleto = modo === "criar" || modo === "editar";
 
@@ -312,25 +335,44 @@ function abrirFormulario(modo, manutencao = null) {
     }
 
     if (modo === "editar") {
-        titulo.textContent = "Editar manutenção";
-        botaoSalvar.textContent = "Salvar alterações";
+        if (!manutencao || !manutencao.id) {
+            mostrarErroTela("ID da manutenção inválido para edição.");
+            return;
+        }
 
-        inputId.value = manutencao.id || "";
-        inputId.placeholder = "ID da ordem";
+        try {
+            const dadosAtualizados = await requisicaoApi(
+                `${API_URL}/${manutencao.id}`
+            );
 
-        modal.querySelector("#maquina-manutencao").value =
-            manutencao.maquina || "";
+            manutencaoSelecionada = dadosAtualizados;
 
-        selecionarOpcao("#setor-manutencao", manutencao.setor);
-        selecionarOpcao("#tipo-manutencao", manutencao.tipo);
+            titulo.textContent = "Editar manutenção";
+            botaoSalvar.textContent = "Salvar alterações";
 
-        modal.querySelector("#horas-manutencao").value =
-            manutencao.horasParadas ?? 0;
+            inputId.value = dadosAtualizados.id || "";
+            inputId.placeholder = "ID da ordem";
 
-        modal.querySelector("#custo-manutencao").value =
-            manutencao.custo ?? 0;
+            modal.querySelector("#maquina-manutencao").value =
+                dadosAtualizados.maquina || "";
 
-        selecionarOpcao("#status-manutencao", manutencao.status);
+            selecionarOpcao("#setor-manutencao", dadosAtualizados.setor);
+            selecionarOpcao("#tipo-manutencao", dadosAtualizados.tipo);
+
+            modal.querySelector("#horas-manutencao").value =
+                dadosAtualizados.horasParadas ?? 0;
+
+            modal.querySelector("#custo-manutencao").value =
+                dadosAtualizados.custo ?? 0;
+
+            selecionarOpcao("#status-manutencao", dadosAtualizados.status);
+        } catch (erro) {
+            console.error("Erro ao buscar manutenção por ID:", erro);
+            mostrarErroTela(
+                "Não foi possível carregar os dados desta manutenção para edição."
+            );
+            return;
+        }
     }
 
     if (modo === "patch") {
@@ -537,6 +579,7 @@ async function buscarManutencoes() {
         manutencoes = Array.isArray(dados) ? dados : [];
 
         atualizarStatus(true);
+        mostrarErroTela("");
         atualizarTabela();
 
     } catch (erro) {
@@ -557,7 +600,7 @@ async function buscarManutencoes() {
             estadoVazio.hidden = true;
         }
 
-        alert(
+        mostrarErroTela(
             "Não foi possível carregar as manutenções. Verifique a conexão com a API."
         );
     }
@@ -1028,12 +1071,13 @@ async function excluirManutencao(id) {
             { method: "DELETE" }
         );
 
+        mostrarErroTela("");
         await buscarManutencoes();
 
     } catch (erro) {
         console.error("Erro ao excluir:", erro);
 
-        alert(
+        mostrarErroTela(
             erro.message || "Não foi possível excluir a manutenção."
         );
     }
