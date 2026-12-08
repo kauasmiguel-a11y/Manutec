@@ -1,15 +1,12 @@
 /* =========================
    CONFIGURAÇÃO DA API
 ========================= */
-
 const API_URL =
     "https://6b075f1558419b87a4382fcf.mockapi.io/manutec/maquinas";
-
 
 /* =========================
    ELEMENTOS DO HTML
 ========================= */
-
 const listaMaquinas = document.getElementById("lista-maquinas");
 const estadoVazio = document.getElementById("estado-vazio");
 const totalMaquinas = document.getElementById("total-maquinas");
@@ -28,7 +25,6 @@ const botoesCadastro = [
     btnCadastrarVazio
 ];
 
-
 /* =========================
    VARIÁVEIS DO SISTEMA
 ========================= */
@@ -38,7 +34,6 @@ let setorSelecionado = "Todos";
 let termoBuscaAtivo = "";
 let modoFormulario = "criar";
 let maquinaSelecionada = null;
-
 
 /* =========================
    NORMALIZAR TEXTO
@@ -51,7 +46,6 @@ function normalizarTexto(texto) {
         .toLowerCase()
         .trim();
 }
-
 
 /* =========================
    CRIAR FORMULÁRIO
