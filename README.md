@@ -78,6 +78,7 @@ Manutec/
 ├── docs/               # coleção do Postman (.json)
 └── README.md           # documentação do projeto
 ```
+
 ---
 
 ## Tema e campos

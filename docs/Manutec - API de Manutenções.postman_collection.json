@@ -1,0 +1,155 @@
+{
+  "info": {
+    "_postman_id": "af7b0d5b-d7a5-42c2-bd3e-999e3108e0d5",
+    "name": "Manutec - API de Manutenções",
+    "description": "Coleção de requisições da API do sistema Manutec (MockAPI) para gerenciamento de ordens de manutenção de máquinas industriais de embalagem.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "58165151",
+    "_collection_link": "https://go.postman.co/collection/58165151-af7b0d5b-d7a5-42c2-bd3e-999e3108e0d5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "1. Listar todas as manutenções (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b075f1558419b87a4382fcf.mockapi.io/manutec/manutencoes",
+          "protocol": "https",
+          "host": [
+            "6b075f1558419b87a4382fcf",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "manutec",
+            "manutencoes"
+          ]
+        },
+        "description": "Carrega a lista completa de ordens de manutenção cadastradas ao abrir a página."
+      },
+      "response": []
+    },
+    {
+      "name": "2. Buscar uma manutenção por ID (GET)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://6b075f1558419b87a4382fcf.mockapi.io/manutec/manutencoes/1",
+          "protocol": "https",
+          "host": [
+            "6b075f1558419b87a4382fcf",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "manutec",
+            "manutencoes",
+            "1"
+          ]
+        },
+        "description": "Busca os dados de uma ordem de manutenção específica pelo seu ID (ex.: 1) para preencher o formulário de edição."
+      },
+      "response": []
+    },
+    {
+      "name": "3. Cadastrar nova manutenção (POST)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maquina\": \"Envasadora 01\",\n  \"setor\": \"Envase\",\n  \"tipo\": \"Corretiva\",\n  \"horasParadas\": 6,\n  \"custo\": 1800,\n  \"status\": \"Concluída\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://6b075f1558419b87a4382fcf.mockapi.io/manutec/manutencoes",
+          "protocol": "https",
+          "host": [
+            "6b075f1558419b87a4382fcf",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "manutec",
+            "manutencoes"
+          ]
+        },
+        "description": "Cria um novo registro de manutenção na API. Campos aceitos: maquina (texto), setor (Envase, Empacotamento, Selagem, Rotulagem, Encaixotamento, Expedição), tipo (Preventiva, Corretiva, Preditiva), horasParadas (número >= 0), custo (número >= 0) e status (Agendada, Em Andamento, Concluída)."
+      },
+      "response": []
+    },
+    {
+      "name": "4. Atualizar manutenção (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"maquina\": \"Envasadora 01\",\n  \"setor\": \"Envase\",\n  \"tipo\": \"Preventiva\",\n  \"horasParadas\": 4,\n  \"custo\": 1200,\n  \"status\": \"Concluída\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "https://6b075f1558419b87a4382fcf.mockapi.io/manutec/manutencoes/1",
+          "protocol": "https",
+          "host": [
+            "6b075f1558419b87a4382fcf",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "manutec",
+            "manutencoes",
+            "1"
+          ]
+        },
+        "description": "Salva as alterações de uma ordem de manutenção existente pelo ID (ex.: 1). O MockAPI exige PUT no lugar de PATCH."
+      },
+      "response": []
+    },
+    {
+      "name": "5. Excluir manutenção (DELETE)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "https://6b075f1558419b87a4382fcf.mockapi.io/manutec/manutencoes/1",
+          "protocol": "https",
+          "host": [
+            "6b075f1558419b87a4382fcf",
+            "mockapi",
+            "io"
+          ],
+          "path": [
+            "manutec",
+            "manutencoes",
+            "1"
+          ]
+        },
+        "description": "Remove definitivamente uma ordem de manutenção pelo seu ID (ex.: 1)."
+      },
+      "response": []
+    }
+  ]
+}
