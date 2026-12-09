@@ -445,13 +445,8 @@ async function buscarMaquinas() {
         if (estadoVazio) {
             estadoVazio.hidden = true;
         }
-
-        alert(
-            "Não foi possível carregar as máquinas. Verifique a conexão com a API."
-        );
     }
 }
-
 
 /* =========================
    EXIBIR DETALHES DA BUSCA
@@ -749,7 +744,6 @@ async function editarMaquina() {
     await buscarMaquinas();
 }
 
-
 /* =========================
    ATUALIZAR UM CAMPO - PATCH
 ========================= */
@@ -792,7 +786,6 @@ async function atualizarCampo() {
     await buscarMaquinas();
 }
 
-
 /* =========================
    EXCLUIR - DELETE
 ========================= */
@@ -816,13 +809,12 @@ async function excluirMaquina(id) {
 
     } catch (erro) {
         console.error("Erro ao excluir:", erro);
+        if (totalMaquinas) {
+            totalMaquinas.textContent = "Não foi possível excluir a máquina.";
 
-        alert(
-            erro.message || "Não foi possível excluir a máquina."
-        );
+        }
     }
 }
-
 
 /* =========================
    PESQUISA
@@ -859,7 +851,6 @@ if (campoBusca) {
     });
 }
 
-
 /* =========================
    FILTRO POR SETOR
 ========================= */
@@ -879,7 +870,6 @@ filtros.forEach(function (filtro) {
         atualizarTabela();
     });
 });
-
 
 /* =========================
    BOTÕES DE CADASTRO

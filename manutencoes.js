@@ -1075,6 +1075,11 @@ async function excluirManutencao(id) {
         mostrarErroTela(
             erro.message || "Não foi possível excluir a manutenção."
         );
+
+        if (totalManutencoes) {
+            totalManutencoes.textContent =
+                "Não foi possível excluir a manutenção.";
+        }
     }
 }
 
