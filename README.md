@@ -142,6 +142,7 @@ A coleção do Postman está na pasta docs/, com as 5 requisições, cada uma co
 **Exemplo de corpo (POST e PUT em /maquinas):**
 ```json
 {
+  "id": 1,
   "nome": "Empacotadora 01",
   "codigo": "EMP-001",
   "setor": "Empacotamento"
@@ -152,6 +153,7 @@ A coleção do Postman está na pasta docs/, com as 5 requisições, cada uma co
 
 ```json
 {
+  "id": 1,
   "maquina": "Envasadora 01",
   "setor": "Envase",
   "tipo": "Corretiva",
