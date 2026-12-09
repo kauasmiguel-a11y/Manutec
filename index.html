@@ -1,12 +1,354 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Dashboard | Manutec</title>
+    <link rel="stylesheet" href="./dashboard.css">
 </head>
+
 <body>
-    <h1>Manutec</h1>
-    <p>Bem-vindo ao site da Manutec! Aqui você encontrará informações sobre nossos serviços de manutenção e suporte técnico.</p>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+
+            <header class="logo">
+                <div class="logo-simbolo" aria-hidden="true">⚙</div>
+
+                <div class="logo-texto">
+                    <h2>Manutec</h2>
+                    <p>CONTROLE DE MANUTENÇÕES</p>
+                </div>
+            </header>
+
+            <section class="resumo-sistema">
+                <h3>Controle de manutenção</h3>
+                <p>Máquinas de embalagem</p>
+            </section>
+
+            <nav class="menu" aria-label="Menu principal">
+                <h3>ESPAÇO DE TRABALHO</h3>
+
+                <a href="./index.html" class="ativo" aria-current="page">
+                    ▦ Dashboard
+                </a>
+
+                <a href="./maquinas.html">▤ Máquinas</a>
+
+                <a href="./manutencoes.html">🔧 Manutenções</a>
+            </nav>
+
+            <section class="mensagem-sidebar">
+                <span aria-hidden="true">🔧</span>
+
+                <h3>Menos paradas.<br>Mais produção.</h3>
+
+                <p>
+                    O cuidado com cada máquina
+                    começa aqui.
+                </p>
+
+                <a href="./maquinas.html">Ver equipamentos ↗</a>
+            </section>
+
+        </aside>
+
+        <div class="conteudo">
+
+            <header class="topo">
+
+                <div class="caminho">
+                    <span>Espaço de trabalho</span>
+                    <span aria-hidden="true">›</span>
+                    <strong>Dashboard</strong>
+                </div>
+
+                <div class="status-api" role="status" aria-live="polite">
+                    <span class="status-ponto"></span>
+                    <span>Conectando à MockAPI...</span>
+                </div>
+
+            </header>
+
+            <main class="principal">
+
+                <section class="introducao">
+
+                    <div>
+                        <p class="subtitulo">
+                            VISÃO GERAL DA OPERAÇÃO
+                        </p>
+
+                        <h1>Dashboard</h1>
+
+                        <p class="descricao">
+                            Acompanhe os indicadores operacionais, horas paradas e custos de manutenção por setor.
+                        </p>
+                    </div>
+
+                    <div class="acoes">
+                        <a href="./maquinas.html" class="botao botao-claro">
+                            + Nova máquina
+                        </a>
+
+                        <a href="./manutencoes.html" class="botao botao-principal">
+                            + Nova manutenção
+                        </a>
+                    </div>
+
+                </section>
+
+                <div class="alerta-erro" id="erro-dashboard" role="alert" hidden></div>
+
+                <section class="indicadores" aria-label="Indicadores operacionais">
+
+                    <article class="card-indicador">
+                        <span>Máquinas cadastradas</span>
+                        <strong id="ind-total-maquinas">0</strong>
+                        <small id="sub-total-maquinas">Ativos industriais</small>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Horas paradas</span>
+                        <strong id="ind-horas-paradas">0 h</strong>
+                        <small id="sub-horas-paradas">Tempo acumulado em parada</small>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Custo acumulado</span>
+                        <strong id="ind-custo-total">R$ 0,00</strong>
+                        <small id="sub-custo-total">Investimento em intervenções</small>
+                    </article>
+
+                    <article class="card-indicador">
+                        <span>Ordens em aberto</span>
+                        <strong id="ind-em-aberto">0</strong>
+                        <small id="sub-em-aberto">Agendadas ou em andamento</small>
+                    </article>
+
+                </section>
+
+                <section class="painel painel-espacado">
+
+                    <header class="painel-cabecalho">
+
+                        <div>
+                            <h2>Consolidado por setor</h2>
+
+                            <p>
+                                Distribuição de máquinas, horas paradas e custos acumulados em cada setor de embalagem.
+                            </p>
+                        </div>
+
+                        <button type="button" class="botao botao-claro" id="btn-atualizar-dashboard">
+                            ↻ Atualizar dados
+                        </button>
+
+                    </header>
+
+                    <div class="ferramentas">
+
+                        <nav class="filtros" aria-label="Filtrar indicadores por setor">
+
+                            <a href="#" class="filtro ativo" data-setor="Todos">
+                                Todos
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Envase">
+                                Envase
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Empacotamento">
+                                Empacotamento
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Selagem">
+                                Selagem
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Rotulagem">
+                                Rotulagem
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Encaixotamento">
+                                Encaixotamento
+                            </a>
+
+                            <a href="#" class="filtro" data-setor="Expedição">
+                                Expedição
+                            </a>
+
+                        </nav>
+
+                    </div>
+
+                    <div class="tabela-container">
+
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th scope="col">Setor</th>
+                                    <th scope="col">Máquinas</th>
+                                    <th scope="col">Ordens</th>
+                                    <th scope="col">Horas paradas</th>
+                                    <th scope="col">Custo acumulado</th>
+                                    <th scope="col">Participação no custo</th>
+                                </tr>
+                            </thead>
+
+                            <tbody id="tabela-setores">
+                                <!-- O JavaScript preencherá o consolidado por setor. -->
+                            </tbody>
+                        </table>
+
+                    </div>
+
+                    <footer class="painel-rodape">
+
+                        <span id="resumo-setor-ativo">
+                            Exibindo dados consolidados de todos os setores
+                        </span>
+
+                        <span class="texto-rodape">
+                            Manutec · Indicadores por setor
+                        </span>
+
+                    </footer>
+
+                </section>
+
+                <section class="grade-inferior">
+
+                    <section class="painel">
+
+                        <header class="painel-cabecalho">
+
+                            <div>
+                                <h2>Manutenções recentes</h2>
+
+                                <p>
+                                    Últimas ordens de serviço registradas no sistema.
+                                </p>
+                            </div>
+
+                            <a href="./manutencoes.html" class="botao botao-claro">
+                                Ver todas ↗
+                            </a>
+
+                        </header>
+
+                        <div class="tabela-container">
+
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Máquina</th>
+                                        <th scope="col">Setor</th>
+                                        <th scope="col">Tipo</th>
+                                        <th scope="col">Parada</th>
+                                        <th scope="col">Custo</th>
+                                        <th scope="col">Status</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody id="lista-recentes">
+                                    <!-- O JavaScript preencherá as ordens recentes. -->
+                                </tbody>
+                            </table>
+
+                            <div class="estado-vazio" id="estado-vazio-recentes" hidden>
+
+                                <div class="icone-vazio" aria-hidden="true">◇</div>
+
+                                <h3>Nenhuma manutenção registrada</h3>
+
+                                <p>
+                                    Registre uma ordem de manutenção para acompanhar aqui.
+                                </p>
+
+                                <a href="./manutencoes.html" class="botao botao-principal">
+                                    + Registrar manutenção
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                        <footer class="painel-rodape">
+
+                            <span id="total-recentes">
+                                Carregando registros...
+                            </span>
+
+                            <span class="texto-rodape">
+                                Manutec · Histórico recente
+                            </span>
+
+                        </footer>
+
+                    </section>
+
+                    <section class="painel">
+
+                        <header class="painel-cabecalho">
+
+                            <div>
+                                <h2>Resumo por tipo de intervenção</h2>
+
+                                <p>
+                                    Proporção entre manutenções preventivas, corretivas e preditivas.
+                                </p>
+                            </div>
+
+                            <a href="./maquinas.html" class="botao botao-claro">
+                                Ver máquinas ↗
+                            </a>
+
+                        </header>
+
+                        <div class="lista-tipos" id="resumo-tipos">
+                            <!-- O JavaScript preencherá o resumo por tipo. -->
+                        </div>
+
+                        <footer class="painel-rodape">
+
+                            <span id="total-ordens-tipos">
+                                Total de 0 ordens analisadas
+                            </span>
+
+                            <span class="texto-rodape">
+                                Manutec · Tipos de manutenção
+                            </span>
+
+                        </footer>
+
+                    </section>
+
+                </section>
+
+                <footer class="rodape">
+
+                    <p>
+                        <strong>Manutec</strong>
+                        <span>Controle de manutenção</span>
+                    </p>
+
+                    <span>Dados gerenciados pela API MockAPI.</span>
+
+                    <span>© 2026 Manutec</span>
+
+                </footer>
+
+            </main>
+
+        </div>
+
+    </div>
+
+    <script src="./dashboard.js" defer></script>
+
 </body>
+
 </html>
