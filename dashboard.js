@@ -1,7 +1,3 @@
-/* =========================
-   CONFIGURAÇÃO DA API
-========================= */
-
 const API_BASE_URL = "https://6b075f1558419b87a4382fcf.mockapi.io/manutec";
 const API_MAQUINAS_URL = `${API_BASE_URL}/maquinas`;
 const API_MANUTENCOES_URL = `${API_BASE_URL}/manutencoes`;
@@ -43,10 +39,6 @@ const totalRecentes = document.getElementById("total-recentes");
 const resumoTipos = document.getElementById("resumo-tipos");
 const totalOrdensTipos = document.getElementById("total-ordens-tipos");
 
-
-/* =========================
-   ESTADO DA INTERFACE
-========================= */
 
 let setorSelecionado = "Todos";
 

@@ -1,10 +1,5 @@
-/* =========================
-   CONFIGURAÇÃO DA API
-========================= */
-
 const API_URL =
     "https://6b075f1558419b87a4382fcf.mockapi.io/manutec/manutencoes";
-
 
 /* =========================
    ELEMENTOS DO HTML
